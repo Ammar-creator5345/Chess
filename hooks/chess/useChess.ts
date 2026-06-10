@@ -2,7 +2,13 @@
 
 import { Chess } from "chess.js";
 import { DragEvent, useEffect, useState } from "react";
-import { GameOverState, PromotionMove } from "../../types/chess.types";
+import {
+  ChessHistory,
+  GameOverState,
+  GroupedMoves,
+  PromotionMove,
+} from "../../types/chess.types";
+import useSound from "use-sound";
 
 const useChess = () => {
   const [chess, setChess] = useState(new Chess());
@@ -15,17 +21,19 @@ const useChess = () => {
   const [promotionMove, setPromotionMove] = useState<PromotionMove | null>(
     null,
   );
-  const [chessHistory, setChessHistory] = useState<any[]>([]);
+  const [chessHistory, setChessHistory] = useState<ChessHistory[]>([]);
   const [turn, setTurn] = useState<"w" | "b">("w");
   const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const [isReviewMode, setIsReviewMode] = useState(false);
-  const groupedMoves: any[] = [];
+  const groupedMoves: GroupedMoves[] = [];
   const whiteCaptured = chessHistory.filter(
     (move) => move.color === "w" && move.captured,
   );
   const blackCaptured = chessHistory.filter(
     (move) => move.color === "b" && move.captured,
   );
+  const [moveSound] = useSound("/sounds/move.mp3");
+  const [captureSound] = useSound("/sounds/capture.mp3");
 
   const movePiece = (from: string, to: string) => {
     const moves = chess.moves({ square: from as any, verbose: true });
@@ -44,6 +52,11 @@ const useChess = () => {
       from,
       to,
     });
+    if (move.captured) {
+      captureSound();
+    } else {
+      moveSound();
+    }
     console.log("move", move);
     if (move) {
       setChess(game);
@@ -96,7 +109,6 @@ const useChess = () => {
       return;
     }
 
-    // Show possible moves for selected piece
     if (!possibleMoves.includes(square)) return;
     movePiece(selectedSquare, square);
     setSelectedSquare(null);
@@ -141,6 +153,22 @@ const useChess = () => {
     setChess(game);
   };
 
+  const handleFirst = () => {
+    if (chessHistory.length === 0) return;
+    const game = new Chess(chessHistory[0].before);
+    setChess(game);
+    setReviewIndex(0);
+    setIsReviewMode(true);
+  };
+  const handleLatest = () => {
+    if (reviewIndex === null) return;
+    const index = chessHistory.length - 1;
+    const game = new Chess(chessHistory[index].after);
+    setChess(game);
+    setReviewIndex(null);
+    setIsReviewMode(false);
+  };
+
   for (let i = 0; i < chessHistory.length; i += 2) {
     groupedMoves.push({
       white: chessHistory[i],
@@ -151,6 +179,7 @@ const useChess = () => {
   const onDragStart = (square: string) => {
     if (isReviewMode) return;
     setDragFrom(square);
+    setSelectedSquare(square);
     const moves = chess
       .moves({ square: square as any, verbose: true })
       .map((move) => move.to);
@@ -174,6 +203,9 @@ const useChess = () => {
       to: promotionMove.to,
       promotion: piece,
     });
+    if (move.captured) {
+      captureSound();
+    }
     if (move) {
       setChess(game);
       setChessHistory((prev) => [
@@ -213,9 +245,9 @@ const useChess = () => {
     }
     setGameOverState(state);
     if (!state) return;
-    setTimeout(() => {
-      alert(`Game Over: ${state}`);
-    }, 700);
+    // setTimeout(() => {
+    //   alert(`Game Over: ${state}`);
+    // }, 700);
   }, [chess]);
 
   useEffect(() => {
@@ -224,6 +256,8 @@ const useChess = () => {
 
   useEffect(() => {
     console.log(chessHistory, "history");
+    console.log(whiteCaptured, "white captured");
+    console.log(blackCaptured, "black captured");
   }, [chessHistory]);
 
   return {
@@ -249,6 +283,8 @@ const useChess = () => {
     onDragStart,
     handlePromotion,
     handleDropPiece,
+    handleLatest,
+    handleFirst,
   };
 };
 

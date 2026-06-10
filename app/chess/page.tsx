@@ -3,6 +3,7 @@
 import Board from "../../components/chess/Board";
 import CapturedPieces from "../../components/chess/CapturedPieces";
 import GameControls from "../../components/chess/GameControls";
+import GameOverModal from "../../components/chess/GameOverModal";
 import MovesHistory from "../../components/chess/MovesHistory";
 import PromotionModal from "../../components/chess/PromotionModal";
 import Timer from "../../components/chess/Timer";
@@ -11,8 +12,6 @@ import useTimer from "../../hooks/chess/useTimer";
 import { ShowTimer } from "../../utils/showTimer";
 
 const ChessPage = () => {
-  console.log("useChess", useChess);
-  console.log("typeof", typeof useChess);
   const {
     chess,
     board,
@@ -36,12 +35,14 @@ const ChessPage = () => {
     onDragStart,
     handlePromotion,
     handleDropPiece,
+    handleLatest,
+    handleFirst,
   } = useChess();
 
   const { ourTimer, opponentTimer } = useTimer(chess);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#302E2B] text-slate-100 flex gap-6 items-start justify-center p-6">
       <Board
         board={board}
         handleDropPiece={handleDropPiece}
@@ -50,6 +51,17 @@ const ChessPage = () => {
         onDragStart={onDragStart}
         rowFieldNames={rowFieldNames}
         possibleMoves={possibleMoves}
+        ourTimer={ourTimer}
+        opponentTimer={opponentTimer}
+        whiteCaptured={whiteCaptured}
+        blackCaptured={blackCaptured}
+      />
+      <MovesHistory
+        groupedMoves={groupedMoves}
+        handleBack={handleBack}
+        handleNext={handleNext}
+        handleLatest={handleLatest}
+        handleFirst={handleFirst}
       />
       {promotionMove && (
         <PromotionModal
@@ -57,13 +69,12 @@ const ChessPage = () => {
           promotionMove={promotionMove}
         />
       )}
-      <Timer ourTimer={ourTimer} opponentTimer={opponentTimer} />
-      <MovesHistory groupedMoves={groupedMoves} />
-      <CapturedPieces
-        whiteCaptured={whiteCaptured}
-        blackCaptured={blackCaptured}
-      />
-      <GameControls handleBack={handleBack} handleNext={handleNext} />
+      {gameOverState && (
+        <GameOverModal
+          whiteCaptured={whiteCaptured}
+          blackCaptured={blackCaptured}
+        />
+      )}
     </div>
   );
 };

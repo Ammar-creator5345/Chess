@@ -9,7 +9,7 @@ const CapturedPieces = ({
     <div className="border p-2 rounded-lg">
       <div className="flex items-center gap-2">
         <h1 className="text-2xl">White Captured:</h1>
-        {whiteCaptured.map((move) => (
+        {whiteCaptured?.map((move) => (
           <Image
             src={`/pieces/b${move.captured}.svg`}
             alt="captured"
@@ -20,7 +20,7 @@ const CapturedPieces = ({
       </div>
       <div className="flex items-center gap-2">
         <h1 className="text-2xl">Black Captured:</h1>
-        {blackCaptured.map((move) => (
+        {blackCaptured?.map((move) => (
           <Image
             src={`/pieces/w${move.captured}.svg`}
             alt="captured"
