@@ -73,6 +73,8 @@ const ChessPage = () => {
         <GameOverModal
           whiteCaptured={whiteCaptured}
           blackCaptured={blackCaptured}
+          chessHistory={chessHistory}
+          ourTimer={ourTimer}
         />
       )}
     </div>

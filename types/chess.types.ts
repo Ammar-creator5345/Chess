@@ -14,7 +14,6 @@ export interface Board {
   color: string;
 }
 
-
 export interface ChessHistory {
   color: string;
   from: string;
@@ -40,8 +39,8 @@ export interface BoardPropsTypes {
   rowFieldNames: string[];
   ourTimer: number;
   opponentTimer: number;
-  whiteCaptured: any[];
-  blackCaptured: any[];
+  whiteCaptured: ChessHistory[];
+  blackCaptured: ChessHistory[];
 }
 
 export interface ChessPiece {
@@ -57,7 +56,7 @@ export interface PromotionMove {
 
 export interface PromotionModalProps {
   handlePromotion: (piece: "q" | "r" | "b" | "n") => void;
-  promotionMove: PromotionMove | null;
+  promotionMove: PromotionMove;
 }
 
 export interface TimerProps {

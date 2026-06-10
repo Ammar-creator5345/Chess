@@ -10,13 +10,16 @@ const useTimer = (chess: Chess) => {
   useEffect(() => {
     // time manager
     const interval = setInterval(() => {
+      if (chess.isGameOver()) {
+        clearInterval(interval);
+        return;
+      }
       if (chess.turn() === "w") {
         setOurTimer((prev) => prev - 1);
       } else {
         setOpponentTimer((prev) => prev - 1);
       }
     }, 1000);
-
     return () => clearInterval(interval);
   }, [chess]);
 

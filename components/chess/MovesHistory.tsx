@@ -2,6 +2,7 @@ import ArrowLeftIcon from "../../assets/svgs/ArrowLeftIcon";
 import ArrowRightIcon from "../../assets/svgs/ArrowRIghtIcon";
 import BackIcon from "../../assets/svgs/BackIcon";
 import NextIcon from "../../assets/svgs/NextIcon";
+import { ChessHistory, GroupedMoves } from "../../types/chess.types";
 import Button from "../ui/Button";
 
 export default function MovesHistory({
@@ -11,7 +12,7 @@ export default function MovesHistory({
   handleLatest,
   handleFirst,
 }: {
-  groupedMoves: any[];
+  groupedMoves: GroupedMoves[];
   handleBack: () => void;
   handleNext: () => void;
   handleLatest: () => void;
@@ -41,7 +42,7 @@ export default function MovesHistory({
           />
         </div>
         <div className="mt-6">
-          {groupedMoves.map((pair: any, index: number) => (
+          {groupedMoves.map((pair, index) => (
             <div key={index} className="text-lg mt-2 ml-2">
               <div className="flex gap-4">
                 <span className="">{index + 1}.</span>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CapturedPieces from "./CapturedPieces";
+import { ChessHistory } from "../../types/chess.types";
 
 const InfoSection = ({
   imageSrc,
@@ -11,7 +12,7 @@ const InfoSection = ({
   imageSrc: string;
   name: string;
   eloScore: number;
-  capturedPieces: any[];
+  capturedPieces: ChessHistory[];
   capturedPiecesColor: "w" | "b";
 }) => {
   return (
