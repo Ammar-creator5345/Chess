@@ -245,9 +245,6 @@ const useChess = () => {
     }
     setGameOverState(state);
     if (!state) return;
-    // setTimeout(() => {
-    //   alert(`Game Over: ${state}`);
-    // }, 700);
   }, [chess]);
 
   useEffect(() => {

@@ -69,14 +69,16 @@ const ChessPage = () => {
           promotionMove={promotionMove}
         />
       )}
-      {gameOverState && (
+      {/* {gameOverState && ( */}
         <GameOverModal
           whiteCaptured={whiteCaptured}
           blackCaptured={blackCaptured}
           chessHistory={chessHistory}
           ourTimer={ourTimer}
+          gameOverState={gameOverState}
+        
         />
-      )}
+      {/* )} */}
     </div>
   );
 };
